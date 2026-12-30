@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>AL Ferragem IA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif;padding:20px}
+header{color:#d6b45c;font-size:25px;font-weight:bold;margin:15px 0 25px}
+h2{color:#d6b45c}
+.card{background:#202020;border:1px solid #66552c;border-radius:12px;padding:16px;margin:12px 0}
+button{background:#d6b45c;color:#111;border:0;border-radius:8px;padding:12px;font-weight:bold;width:100%;margin-top:8px}
+input{width:100%;padding:12px;margin:7px 0;background:#333;color:white;border:1px solid #777;border-radius:7px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+small{color:#bbb}
+</style>
+</head>
+<body>
+<header>AL FERRAGEM IA</header>
+<h2>Central de Gestão</h2>
+<div class="menu">
+<div class="card">📦<br>Produtos</div>
+<div class="card">📊<br>Estoque</div>
+<div class="card">💰<br>Contas a pagar</div>
+<div class="card">💵<br>Contas a receber</div>
+</div>
+<div class="card">
+<h2>Cadastrar produto</h2>
+<input id="produto" placeholder="Nome do produto">
+<input id="custo" type="number" step="0.01" placeholder="Custo (R$)">
+<button onclick="cadastrar()">Cadastrar</button>
+</div>
+<div class="card">
+<h2>Produtos cadastrados</h2>
+<div id="lista">Nenhum produto cadastrado.</div>
+</div>
+<script>
+let produtos=JSON.parse(localStorage.getItem('al_produtos')||'[]');
+function mostrar(){
+document.getElementById('lista').innerHTML=produtos.map(p=>`<p>${p.nome} — Custo: R$ ${p.custo.toFixed(2)} — Venda: R$ ${p.venda.toFixed(2)}</p>`).join('')||'Nenhum produto cadastrado.';
+}
+function cadastrar(){
+let nome=document.getElementById('produto').value.trim();
+let custo=Number(document.getElementById('custo').value);
+if(!nome||custo<=0){alert('Informe o produto e o custo.');return;}
+produtos.push({nome,custo,venda:custo*1.35});
+localStorage.setItem('al_produtos',JSON.stringify(produtos));
+document.getElementById('produto').value='';
+document.getElementById('custo').value='';
+mostrar();
+}
+mostrar();
+</script>
+</body>
+</html>
